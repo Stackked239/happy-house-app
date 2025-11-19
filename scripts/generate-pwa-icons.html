@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PWA Icon Generator - Happy House</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #64748b;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .icon-preview {
+      text-align: center;
+    }
+
+    canvas {
+      border-radius: 16px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      height: auto;
+    }
+
+    .size-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .info {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 24px;
+      border-left: 4px solid #6366f1;
+    }
+
+    .info-title {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PWA Icon Generator</h1>
+    <p>Generate placeholder icons for Happy House PWA. These are temporary icons - replace with your actual brand icons for production.</p>
+
+    <div class="preview" id="preview"></div>
+
+    <button onclick="downloadAllIcons()">Download All Icons</button>
+
+    <div class="info">
+      <div class="info-title">Next Steps:</div>
+      <p class="info-text">
+        1. Download all icons using the button above<br>
+        2. Place them in the <code>/public/icons/</code> directory<br>
+        3. For production, replace with professionally designed icons<br>
+        4. Consider using tools like Figma or PWA Builder for better results
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+    const canvases = {};
+
+    function generateIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#6366f1');
+      gradient.addColorStop(1, '#8b5cf6');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw house icon
+      const padding = size * 0.2;
+      const houseSize = size - (padding * 2);
+
+      ctx.fillStyle = 'white';
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = size * 0.04;
+
+      // House roof
+      ctx.beginPath();
+      ctx.moveTo(size / 2, padding);
+      ctx.lineTo(padding, padding + houseSize * 0.35);
+      ctx.lineTo(size - padding, padding + houseSize * 0.35);
+      ctx.closePath();
+      ctx.fill();
+
+      // House body
+      const bodyTop = padding + houseSize * 0.35;
+      const bodyHeight = houseSize * 0.65;
+      ctx.fillRect(padding, bodyTop, houseSize, bodyHeight);
+
+      // Door
+      ctx.fillStyle = '#6366f1';
+      const doorWidth = houseSize * 0.3;
+      const doorHeight = houseSize * 0.4;
+      const doorX = size / 2 - doorWidth / 2;
+      const doorY = size - padding - doorHeight;
+      ctx.fillRect(doorX, doorY, doorWidth, doorHeight);
+
+      // Windows
+      ctx.fillStyle = '#8b5cf6';
+      const windowSize = houseSize * 0.15;
+      const windowY = bodyTop + houseSize * 0.15;
+
+      // Left window
+      ctx.fillRect(padding + houseSize * 0.15, windowY, windowSize, windowSize);
+
+      // Right window
+      ctx.fillRect(size - padding - houseSize * 0.15 - windowSize, windowY, windowSize, windowSize);
+
+      // Add sparkle for completed tasks
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      const sparkleX = size - padding - size * 0.15;
+      const sparkleY = padding + size * 0.15;
+      ctx.beginPath();
+      ctx.arc(sparkleX, sparkleY, size * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      return canvas;
+    }
+
+    function displayIcons() {
+      const preview = document.getElementById('preview');
+      preview.innerHTML = '';
+
+      sizes.forEach(size => {
+        const canvas = generateIcon(size);
+        canvases[size] = canvas;
+
+        const div = document.createElement('div');
+        div.className = 'icon-preview';
+
+        const displayCanvas = canvas.cloneNode(true);
+        div.appendChild(displayCanvas);
+
+        const label = document.createElement('div');
+        label.className = 'size-label';
+        label.textContent = `${size}x${size}`;
+        div.appendChild(label);
+
+        preview.appendChild(div);
+      });
+    }
+
+    function downloadAllIcons() {
+      sizes.forEach(size => {
+        const canvas = canvases[size];
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon-${size}x${size}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      });
+
+      // Generate maskable versions (with extra padding)
+      [192, 512].forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Solid background for maskable
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#6366f1');
+        gradient.addColorStop(1, '#8b5cf6');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+
+        // Draw icon in safe zone (center 40%)
+        const safeSize = size * 0.6;
+        const safeX = (size - safeSize) / 2;
+        const safeY = (size - safeSize) / 2;
+
+        // Use the same house icon but scaled to safe zone
+        ctx.save();
+        ctx.translate(safeX, safeY);
+        ctx.scale(0.6, 0.6);
+        const tempCanvas = generateIcon(size);
+        ctx.drawImage(tempCanvas, 0, 0);
+        ctx.restore();
+
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon-${size}x${size}-maskable.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      });
+
+      alert('Downloading all icons! Check your downloads folder.\n\nPlace these files in the /public/icons/ directory.');
+    }
+
+    // Generate icons on load
+    displayIcons();
+  </script>
+</body>
+</html>

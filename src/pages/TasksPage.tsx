@@ -15,7 +15,6 @@ import {
 import { Add, FilterList } from '@mui/icons-material'
 import { useTaskStore } from '@/store/useTaskStore'
 import { useFamilyStore } from '@/store/useFamilyStore'
-import { useAuthStore } from '@/store/useAuthStore'
 import TaskCard from '@/components/tasks/TaskCard'
 import TaskForm from '@/components/tasks/TaskForm'
 import TaskCompletionDialog from '@/components/tasks/TaskCompletionDialog'
@@ -32,7 +31,6 @@ export default function TasksPage() {
 
   const tasks = useTaskStore((state) => state.tasks)
   const members = useFamilyStore((state) => state.members)
-  const currentUserId = useAuthStore((state) => state.currentUserId)
 
   const handleEdit = (task: Task) => {
     setEditingTask(task)

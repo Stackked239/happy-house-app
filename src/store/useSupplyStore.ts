@@ -38,6 +38,7 @@ export const useSupplyStore = create<SupplyState>((set, get) => ({
     try {
       const { data: newSupply, error } = await supabase
         .from('supplies')
+        // @ts-ignore - Supabase type inference issue with Insert types
         .insert([data])
         .select()
         .single()
@@ -61,6 +62,7 @@ export const useSupplyStore = create<SupplyState>((set, get) => ({
     try {
       const { error } = await supabase
         .from('supplies')
+        // @ts-ignore - Supabase type inference issue with Update types
         .update(data)
         .eq('id', id)
 

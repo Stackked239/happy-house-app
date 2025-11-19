@@ -185,12 +185,150 @@ export interface Database {
           updated_at?: string
         }
       }
+      notifications: {
+        Row: {
+          id: string
+          user_id: string
+          type: string
+          title: string
+          message: string
+          data: Json | null
+          read: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          type: string
+          title: string
+          message: string
+          data?: Json | null
+          read?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          type?: string
+          title?: string
+          message?: string
+          data?: Json | null
+          read?: boolean
+          created_at?: string
+        }
+      }
+      notification_preferences: {
+        Row: {
+          id: string
+          user_id: string
+          enabled: boolean
+          reminder_time: number
+          daily_summary: boolean
+          low_stock: boolean
+          achievement_unlocks: boolean
+          browser_notifications: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          enabled?: boolean
+          reminder_time?: number
+          daily_summary?: boolean
+          low_stock?: boolean
+          achievement_unlocks?: boolean
+          browser_notifications?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          enabled?: boolean
+          reminder_time?: number
+          daily_summary?: boolean
+          low_stock?: boolean
+          achievement_unlocks?: boolean
+          browser_notifications?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      achievements: {
+        Row: {
+          id: string
+          name: string
+          display_name: string
+          description: string
+          icon: string
+          category: string
+          points: number
+          tier: string
+          unlock_criteria: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          display_name: string
+          description: string
+          icon: string
+          category: string
+          points?: number
+          tier?: string
+          unlock_criteria: Json
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          display_name?: string
+          description?: string
+          icon?: string
+          category?: string
+          points?: number
+          tier?: string
+          unlock_criteria?: Json
+          created_at?: string
+        }
+      }
+      user_achievements: {
+        Row: {
+          id: string
+          user_id: string
+          achievement_id: string
+          unlocked_at: string
+          progress: number
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          achievement_id: string
+          unlocked_at?: string
+          progress?: number
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          achievement_id?: string
+          unlocked_at?: string
+          progress?: number
+        }
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      check_and_award_achievement: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
+      get_achievement_progress: {
+        Args: { p_user_id: string; p_achievement_name: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

@@ -1,5 +1,5 @@
 import { Card, CardContent, Box, Typography, Avatar, Chip, Stack } from '@mui/material'
-import { EmojiEvents, TrendingUp, LocalFireDepartment } from '@mui/icons-material'
+import { EmojiEvents, LocalFireDepartment } from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import type { FamilyMember } from '@/types'
 import { calculateLevel } from '@/lib/achievements'

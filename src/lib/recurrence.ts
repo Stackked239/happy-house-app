@@ -1,4 +1,4 @@
-import { RRule, RRuleSet, rrulestr } from 'rrule'
+import { rrulestr } from 'rrule'
 import { format, parseISO, startOfDay } from 'date-fns'
 import type { Task } from '@/types'
 

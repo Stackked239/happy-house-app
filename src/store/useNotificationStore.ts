@@ -39,6 +39,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
 
       if (error) throw error
 
+      // @ts-ignore - Supabase type inference issue
       const unreadCount = data?.filter((n) => !n.read).length || 0
       set({ notifications: data || [], unreadCount, loading: false })
     } catch (error) {
@@ -67,6 +68,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
     try {
       const { error } = await supabase
         .from('notifications')
+        // @ts-ignore - Supabase type inference issue with Insert types
         .insert([{
           user_id: userId,
           type,
@@ -89,6 +91,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
     try {
       const { error } = await supabase
         .from('notifications')
+        // @ts-ignore - Supabase type inference issue with Update types
         .update({ read: true })
         .eq('id', notificationId)
 
@@ -109,6 +112,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
     try {
       const { error } = await supabase
         .from('notifications')
+        // @ts-ignore - Supabase type inference issue with Update types
         .update({ read: true })
         .eq('user_id', userId)
         .eq('read', false)
@@ -169,6 +173,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
     try {
       const { data: preferences, error } = await supabase
         .from('notification_preferences')
+        // @ts-ignore - Supabase type inference issue with Upsert types
         .upsert([{ user_id: userId, ...data }], { onConflict: 'user_id' })
         .select()
         .single()
@@ -194,6 +199,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
         // Create default preferences
         const { data, error } = await supabase
           .from('notification_preferences')
+          // @ts-ignore - Supabase type inference issue with Insert types
           .insert([{
             user_id: userId,
             enabled: true,

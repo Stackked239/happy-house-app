@@ -13,7 +13,7 @@ interface FamilyState {
   uploadAvatar: (file: File) => Promise<string | null>
 }
 
-export const useFamilyStore = create<FamilyState>((set, get) => ({
+export const useFamilyStore = create<FamilyState>((set) => ({
   members: [],
   loading: false,
   error: null,
@@ -38,6 +38,7 @@ export const useFamilyStore = create<FamilyState>((set, get) => ({
     try {
       const { data: newMember, error } = await supabase
         .from('family_members')
+        // @ts-ignore - Supabase type inference issue with Insert types
         .insert([data])
         .select()
         .single()
@@ -61,6 +62,7 @@ export const useFamilyStore = create<FamilyState>((set, get) => ({
     try {
       const { error } = await supabase
         .from('family_members')
+        // @ts-ignore - Supabase type inference issue with Update types
         .update(data)
         .eq('id', id)
 

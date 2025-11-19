@@ -35,7 +35,6 @@ export function showBrowserNotification(
   const notification = new Notification(title, {
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    vibrate: [200, 100, 200],
     ...options,
   })
 

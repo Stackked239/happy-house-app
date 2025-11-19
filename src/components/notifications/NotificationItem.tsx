@@ -1,6 +1,5 @@
 import { ListItem, ListItemText, IconButton, Box, Typography } from '@mui/material'
 import {
-  CheckCircle,
   Close,
   NotificationsActive,
   Warning,
@@ -14,7 +13,6 @@ import { formatDistanceToNow } from 'date-fns'
 
 interface NotificationItemProps {
   notification: Notification
-  onClose?: () => void
 }
 
 const notificationIcons = {
@@ -33,7 +31,7 @@ const notificationColors = {
   daily_summary: '#10b981',
 }
 
-export default function NotificationItem({ notification, onClose }: NotificationItemProps) {
+export default function NotificationItem({ notification }: NotificationItemProps) {
   const { markAsRead, deleteNotification } = useNotificationStore()
 
   const Icon = notificationIcons[notification.type] || NotificationsActive

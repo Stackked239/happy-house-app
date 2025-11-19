@@ -142,7 +142,7 @@ export default function NotificationCenter() {
             <List sx={{ maxHeight: 400, overflow: 'auto', p: 0 }}>
               {notifications.map((notification, index) => (
                 <Box key={notification.id}>
-                  <NotificationItem notification={notification} onClose={handleClose} />
+                  <NotificationItem notification={notification} />
                   {index < notifications.length - 1 && <Divider />}
                 </Box>
               ))}

@@ -65,16 +65,6 @@ export default function RecurrenceBuilder({
     }
   }
 
-  const handleDayToggle = (day: number) => {
-    const newDays = selectedDays.includes(day)
-      ? selectedDays.filter((d) => d !== day)
-      : [...selectedDays, day].sort()
-
-    setSelectedDays(newDays)
-    if (frequency !== 'NONE') {
-      handleFrequencyChange(frequency)
-    }
-  }
 
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
@@ -106,7 +96,7 @@ export default function RecurrenceBuilder({
           inputProps={{ min: 1, max: 99 }}
           helperText={
             interval > 1
-              ? `Every ${interval} ${frequency.toLowerCase().slice(0, -2)}${interval === 1 ? '' : 's'}`
+              ? `Every ${interval} ${frequency.toLowerCase().slice(0, -2)}s`
               : ''
           }
         />
@@ -122,9 +112,7 @@ export default function RecurrenceBuilder({
             value={selectedDays}
             onChange={(_, newDays) => {
               setSelectedDays(newDays)
-              if (frequency !== 'NONE') {
-                handleFrequencyChange(frequency)
-              }
+              handleFrequencyChange(frequency)
             }}
             aria-label="days of week"
             sx={{ flexWrap: 'wrap' }}

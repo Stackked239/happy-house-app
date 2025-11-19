@@ -1,6 +1,6 @@
 import type { TaskCompletion, FamilyMember } from '@/types'
 import type { Achievement, UnlockCriteria } from '@/types/achievements'
-import { startOfDay, isWithinInterval, isWeekend, getHours } from 'date-fns'
+import { startOfDay, isWeekend, getHours } from 'date-fns'
 
 // Check if a user meets the criteria for an achievement
 export function checkAchievementCriteria(
@@ -174,7 +174,6 @@ export function calculateLevel(points: number): { level: number; progress: numbe
   }
 
   // Calculate progress to next level
-  const pointsForCurrentLevel = (level - 1) * 100 + (level - 2) * 50
   const pointsForNextLevel = level * 100 + (level - 1) * 50
   const pointsIntoCurrentLevel = points - (totalNeeded - pointsForNextLevel)
   const progress = (pointsIntoCurrentLevel / pointsForNextLevel) * 100
